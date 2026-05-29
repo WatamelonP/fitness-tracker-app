@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --background: oklch(0.9821 0 0);
+  --foreground: oklch(0.3211 0 0);
+  --card: oklch(1.0000 0 0);
+  --primary: oklch(0.5676 0.2021 283.0838);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.8214 0.0720 249.3482);
+  --muted: oklch(0.8202 0.0213 91.6163);
+  --muted-foreground: oklch(0.5382 0 0);
+  --accent: oklch(0.6475 0.0642 117.4260);
+  --border: oklch(0.8699 0 0);
+  --radius: 0.5rem;
+  --font-sans: 'DM Sans', sans-serif;
+}
+
+:root.dark {
+  --background: oklch(0.2303 0.0125 264.2926);
+  --foreground: oklch(0.9219 0 0);
+  --card: oklch(0.3210 0.0078 223.6661);
+  --primary: oklch(0.5676 0.2021 283.0838);
+  --primary-foreground: oklch(1.0000 0 0);
+  --secondary: oklch(0.3390 0.1793 301.6848);
+  --muted: oklch(0.3867 0 0);
+  --muted-foreground: oklch(0.7155 0 0);
+  --accent: oklch(0.6746 0.1414 261.3380);
+  --border: oklch(0.3867 0 0);
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans) !important;
+  background: var(--background) !important;
+
+  color: var(--foreground) !important;
+  padding-top: 70px;
+  transition: background 0.3s, color 0.3s;
+}
+
+button {
+  font-family: var(--font-sans) !important;
+}
+
+:root.dark .navbar.bg-light {
+  background-color: var(--card) !important;
+  border-bottom: 1px solid var(--border);
+}
+
+:root.dark .navbar-brand {
+  color: var(--foreground) !important;
+}
+
+:root.dark .navbar-light .navbar-nav .nav-link {
+  color: var(--muted-foreground) !important;
+}
+
+:root.dark .navbar-light .navbar-nav .nav-link:hover {
+  color: var(--foreground) !important;
+}
+
+:root.dark .btn-secondary {
+  background-color: var(--secondary) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+
+  border-radius: var(--radius) !important;
+}
+
+:root.dark h1,
+:root.dark h2,
+:root.dark h3,
+:root.dark h4,
+:root.dark h5,
+:root.dark h6 {
+  color: var(--foreground);
+}
+
+
+.theme-toggle-btn {
+  background: transparent;
+  outline: none;
+  box-shadow: none !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+
+  justify-content: center;
+}
+
+.theme-toggle-btn i {
+  font-size: 1.25rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.theme-toggle-btn:hover i {
+  transform: scale(1.15);
+}
+
+/* ===== Navbar ===== */
+.app-navbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s ease;
+}
+
+:root.dark .app-navbar {
+  background: rgba(22, 28, 45, 0.72);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-navbar__brand {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.2px;
+  color: var(--foreground) !important;
+  text-decoration: none;
+}
+
+.app-navbar__toggler {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+}
+
+.app-navbar__theme-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  border-radius: var(--radius);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.app-navbar__theme-btn:hover {
+  color: var(--foreground);
+  border-color: var(--foreground);
+}
+
+.app-navbar__menu-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-navbar__menu-btn:hover,
+.app-navbar__menu-btn.show {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.app-navbar__dropdown {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px;
+  min-width: 160px;
+  box-shadow: 0px 8px 24px -4px rgba(0, 0, 0, 0.12);
+}
+
+.app-navbar__dropdown-item {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--foreground) !important;
+  background: transparent;
+
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: calc(var(--radius) - 2px);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.app-navbar__dropdown-item:hover {
+  background: var(--muted) !important;
+}
+
+:root.dark .app-navbar__dropdown {
+  background: oklch(0.28 0.01 264) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+:root.dark .app-navbar__dropdown-item {
+  color: oklch(0.92 0 0) !important;
+}
+
+:root.dark .app-navbar__dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-radius: var(--radius) !important;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 10px 20px;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+
+.btn:disabled,
+.btn[disabled],
+.btn-danger:disabled,
+.btn-danger[disabled] {
+  background-color: var(--muted) !important;
+  border-color: var(--border) !important;
+  color: var(--muted-foreground) !important;
+  border-radius: var(--radius) !important;
+  cursor: not-allowed;
+  opacity: 1 !important;
+  padding: 10px 20px;
+}
+
+
+.form-control {
+  background-color: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--foreground) !important;
+  border-radius: var(--radius) !important;
+  font-family: var(--font-sans);
+  padding: 10px 14px;
+}
+
+.form-control:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 0.15rem rgba(147, 51, 234, 0.15) !important;
+
+}
+
+.form-label {
+  color: var(--foreground) !important;
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+
+.border.rounded-3 {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  background-color: var(--card);
+}
+
+.table {
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
+}
+
+.table thead th {
+  color: var(--muted-foreground) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table tbody td {
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--muted) !important;
+  color: var(--foreground) !important;
+}
+
+
+:root.dark .table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: var(--muted);
+  --bs-table-striped-bg: transparent;
+  --bs-table-border-color: var(--border);
+  --bs-table-color: var(--foreground);
+}
+
+
+:root.dark .badge.bg-warning {
+  background-color: oklch(0.75 0.15 80) !important;
+  color: #000 !important;
+}
+
+:root.dark h2 {
+  color: var(--foreground) !important;
+}
+
+
+.badge.bg-success {
+  background-color: var(--accent) !important;
+  color: var(--primary-foreground) !important;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.badge.bg-warning {
+  background-color: var(--secondary) !important;
+  color: var(--foreground) !important;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+:root.dark .badge.bg-success {
+  background-color: var(--accent) !important;
+  color: var(--primary-foreground) !important;
+}
+
+:root.dark .badge.bg-warning {
+  background-color: var(--secondary) !important;
+  color: var(--foreground) !important;
+}
